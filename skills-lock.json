@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "skills": {
+    "laravel-patterns": {
+      "source": "affaan-m/everything-claude-code",
+      "sourceType": "autoskills-registry",
+      "computedHash": "47be8eb4c5303437f620809845737b5adcb048401d73ec85567a76fab8521ee4"
+    },
+    "laravel-specialist": {
+      "source": "jeffallan/claude-skills",
+      "sourceType": "autoskills-registry",
+      "computedHash": "a448aecc50c95cfb122cce5e282de97e17bacdf3f1d601944fb8515935573f7e"
+    },
+    "php-pro": {
+      "source": "jeffallan/claude-skills",
+      "sourceType": "autoskills-registry",
+      "computedHash": "66e2a5d87659ef309723070c446511a3e240054bed40e6c21d998d678d73933c"
+    }
+  }
+}
