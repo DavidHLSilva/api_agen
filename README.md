@@ -1,59 +1,193 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# API Agenda Cultural
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+API REST para administrar usuarios, categorías y eventos culturales. Está
+construida con PHP 8.3+, Laravel 13, Eloquent y autenticación JWT.
 
-## About Laravel
+## Funcionalidades
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Autenticación JWT: inicio, renovación y cierre de sesión.
+- Roles `admin` y `user` con autorización por endpoint.
+- CRUD de usuarios y categorías para administradores.
+- CRUD de eventos para usuarios.
+- Relación muchos a muchos entre eventos y categorías.
+- Auditoría de creación/edición, borrado lógico y paginación.
+- Carga opcional de imágenes con validación y conversión a WebP.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Las reglas detalladas de arquitectura y negocio están descritas en
+[AGENTS.md](./AGENTS.md).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Requisitos
 
-## Learning Laravel
+- PHP 8.3 o superior.
+- Composer.
+- Extensiones PHP `gd`, `pdo`, y `pdo_sqlite` o `pdo_mysql`.
+- SQLite para desarrollo rápido o MySQL como motor de despliegue.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Instalación local
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Desde la carpeta `api_agenda`:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan jwt:secret
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Base de datos SQLite
 
-## Contributing
+La configuración de ejemplo ya selecciona SQLite:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```env
+DB_CONNECTION=sqlite
+```
 
-## Code of Conduct
+Cree el archivo si todavía no existe y ejecute migraciones y datos iniciales:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+touch database/database.sqlite
+php artisan migrate
+php artisan db:seed
+php artisan storage:link
+```
 
-## Security Vulnerabilities
+### Base de datos MySQL
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Si se utilizará MySQL, cree una base de datos y reemplace las variables en
+`.env`:
 
-## License
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=api_agenda
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# api_agen
+Después ejecute:
+
+```bash
+php artisan migrate
+php artisan db:seed
+php artisan storage:link
+```
+
+## Ejecutar la API
+
+```bash
+php artisan serve
+```
+
+La API queda disponible en:
+
+```text
+http://127.0.0.1:8000/api
+```
+
+El seeder crea un administrador local:
+
+```text
+Correo:       admin@example.com
+Contraseña:   password
+```
+
+Estas credenciales son únicamente para desarrollo. No deben conservarse en un
+entorno de producción.
+
+## Primer acceso
+
+### Obtener un token
+
+```http
+POST /api/auth/login
+Accept: application/json
+Content-Type: application/json
+```
+
+```json
+{
+  "correo": "admin@example.com",
+  "contrasenia": "password"
+}
+```
+
+Respuesta:
+
+```json
+{
+  "access_token": "<token>",
+  "token_type": "bearer",
+  "expires_in": 3600,
+  "user": {
+    "tipo": "admin"
+  }
+}
+```
+
+En Postman, use `Authorization > Bearer Token` y pegue `access_token` en las
+siguientes solicitudes.
+
+### Consultar el usuario autenticado
+
+```http
+GET /api/auth/me
+Authorization: Bearer <token>
+Accept: application/json
+```
+
+## Endpoints principales
+
+| Método | Endpoint | Rol | Descripción |
+| --- | --- | --- | --- |
+| `POST` | `/api/auth/login` | Público | Obtener token JWT |
+| `GET` | `/api/auth/me` | Autenticado | Consultar perfil |
+| `POST` | `/api/auth/refresh` | Autenticado | Renovar token |
+| `POST` | `/api/auth/logout` | Autenticado | Invalidar token |
+| CRUD | `/api/usuarios` | `admin` | Administrar usuarios |
+| CRUD | `/api/categorias` | `admin` | Administrar categorías |
+| CRUD | `/api/eventos` | `user` | Administrar eventos |
+
+Los listados usan paginación. Las respuestas de error se entregan en JSON:
+
+- `401`: token ausente o inválido.
+- `403`: rol sin permiso.
+- `404`: recurso inexistente o inactivo.
+- `422`: datos de entrada inválidos.
+
+## Ejemplo: crear una categoría
+
+```http
+POST /api/categorias
+Authorization: Bearer <token-admin>
+Accept: application/json
+Content-Type: application/json
+```
+
+```json
+{
+  "categoria": "Música"
+}
+```
+
+## Imágenes de eventos
+
+Para crear o actualizar eventos con imagen, use `multipart/form-data` y envíe:
+
+- `imagen`: archivo PNG, JPG/JPEG o WebP de hasta 5 MB.
+- `categorias`: identificadores de categorías activas.
+- Los demás campos de texto de `eventos`.
+
+La imagen se almacena en `storage/app/public/eventos` y se expone mediante
+`public/storage` después de ejecutar `php artisan storage:link`.
+
+## Pruebas y formato
+
+```bash
+composer test
+vendor/bin/pint
+php artisan route:list --path=api
+```
+
+Las pruebas utilizan SQLite en memoria y no requieren modificar la base de
+datos local.
