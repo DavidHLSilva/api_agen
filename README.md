@@ -138,6 +138,10 @@ Accept: application/json
 
 ## Endpoints principales
 
+La referencia completa de rutas, cuerpos, validaciones y respuestas está en
+[docs/API.md](./docs/API.md). También puede importar directamente la colección
+Postman desde `postman/API_Agenda_Cultural.postman_collection.json`.
+
 | Método | Endpoint | Rol | Descripción |
 | --- | --- | --- | --- |
 | `POST` | `/api/auth/login` | Público | Obtener token JWT |
