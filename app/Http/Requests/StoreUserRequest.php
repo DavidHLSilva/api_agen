@@ -22,4 +22,11 @@ class StoreUserRequest extends FormRequest
             'tipo' => ['required', Rule::in(['admin', 'user'])],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'correo.unique' => 'Ya existe un usuario con ese correo.',
+        ];
+    }
 }

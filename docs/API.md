@@ -112,7 +112,8 @@ Parámetros:
 Reglas:
 
 - `nombre` y `apellido`: obligatorios, máximo 250 caracteres.
-- `correo`: correo válido, único, máximo 255 caracteres.
+- `correo`: correo válido, único, máximo 255 caracteres. Si ya existe, la API
+  responde `422` con «Ya existe un usuario con ese correo.».
 - `contrasenia`: obligatoria, mínimo 8 caracteres; se guarda hasheada.
 - `tipo`: `admin` o `user`.
 

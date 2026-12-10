@@ -29,4 +29,11 @@ class UpdateUserRequest extends FormRequest
             'activo' => ['prohibited'],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'correo.unique' => 'Ya existe un usuario con ese correo.',
+        ];
+    }
 }
