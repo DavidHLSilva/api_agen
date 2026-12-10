@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreCategoriaRequest extends FormRequest
 {
@@ -14,7 +15,14 @@ class StoreCategoriaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'categoria' => ['required', 'string', 'max:250'],
+            'categoria' => ['required', 'string', 'max:250', Rule::unique('cat_categorias', 'categoria')],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'categoria.unique' => 'Ya existe una categoría con ese nombre.',
         ];
     }
 }

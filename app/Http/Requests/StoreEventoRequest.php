@@ -15,7 +15,7 @@ class StoreEventoRequest extends FormRequest
     public function rules(): array
     {
         return $this->baseRules([
-            'titulo' => ['required', 'string', 'max:250'],
+            'titulo' => ['required', 'string', 'max:250', Rule::unique('eventos', 'titulo')],
             'descripcion' => ['required', 'string'],
             'fecha_inicio' => ['required', 'date'],
             'recinto' => ['required', 'string', 'max:250'],
@@ -43,6 +43,13 @@ class StoreEventoRequest extends FormRequest
             'required',
             'integer',
             Rule::exists('cat_colonias_cdmx', 'id')->where('activo', true),
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'titulo.unique' => 'Ya existe un evento con ese título.',
         ];
     }
 

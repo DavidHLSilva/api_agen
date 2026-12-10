@@ -173,6 +173,10 @@ Actualizar:
 `categoria` es obligatoria al crear, opcional al actualizar y acepta hasta 250
 caracteres.
 
+`categoria` debe ser única: si ya existe una categoría con ese nombre, activa o
+inactiva, la API responde `422` con el mensaje «Ya existe una categoría con ese
+nombre.». Al actualizar se ignora el propio registro.
+
 ## Eventos
 
 Todos los endpoints de eventos requieren rol `user`.
@@ -220,6 +224,9 @@ Parámetros:
 
 Reglas:
 
+- `titulo` debe ser único: si ya existe un evento con ese título, la API
+  responde `422` con el mensaje «Ya existe un evento con ese título.». Al
+  actualizar se ignora el propio evento.
 - `fecha_fin` debe ser igual o posterior a `fecha_inicio`.
 - `costo` acepta `0` y como máximo dos decimales.
 - `id_colonia` debe existir y estar activa.

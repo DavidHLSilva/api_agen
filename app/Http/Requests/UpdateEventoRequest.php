@@ -5,13 +5,20 @@ namespace App\Http\Requests;
 use App\Models\Evento;
 use Carbon\Carbon;
 use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Validation\Rule;
 
 class UpdateEventoRequest extends StoreEventoRequest
 {
     public function rules(): array
     {
         return $this->baseRules([
-            'titulo' => ['sometimes', 'required', 'string', 'max:250'],
+            'titulo' => [
+                'sometimes',
+                'required',
+                'string',
+                'max:250',
+                Rule::unique('eventos', 'titulo')->ignore($this->route('evento')),
+            ],
             'descripcion' => ['sometimes', 'required', 'string'],
             'fecha_inicio' => ['sometimes', 'required', 'date'],
             'recinto' => ['sometimes', 'required', 'string', 'max:250'],
