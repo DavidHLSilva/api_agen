@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\Categoria;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,13 +16,38 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::query()->updateOrCreate(
+            ['correo' => 'admin@example.com'],
+            [
+                'nombre' => 'Usuario',
+                'apellido' => 'Administrador',
+                'contrasenia' => 'password',
+                'tipo' => 'admin',
+                'activo' => true,
+            ],
+        );
 
-        User::factory()->create([
-            'nombre' => 'Usuario',
-            'apellido' => 'Administrador',
-            'correo' => 'admin@example.com',
-            'tipo' => 'admin',
-        ]);
+        $this->call(CatColoniasCdmxSeeder::class);
+
+        Categoria::query()->updateOrCreate(
+            ['categoria' => 'Música'],
+            ['id_usuario_creador' => null],
+        );
+        Categoria::query()->updateOrCreate(
+            ['categoria' => 'Teatro'],
+            ['id_usuario_creador' => null],
+        );
+        Categoria::query()->updateOrCreate(
+            ['categoria' => 'Cine'],
+            ['id_usuario_creador' => null],
+        );
+        Categoria::query()->updateOrCreate(
+            ['categoria' => 'Danza'],
+            ['id_usuario_creador' => null],
+        );
+        Categoria::query()->updateOrCreate(
+            ['categoria' => 'Deportes'],
+            ['id_usuario_creador' => null],
+        );
     }
 }
