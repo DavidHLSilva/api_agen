@@ -200,6 +200,7 @@ Parámetros:
 
 | Parámetro | Tipo | Descripción |
 | --- | --- | --- |
+| `search` | texto | Busca por título, subtítulo, descripción o recinto. |
 | `categoria` | entero | Identificador de una categoría activa. |
 | `fecha_desde` | fecha | Incluye eventos cuya fecha de inicio sea igual o posterior. |
 | `per_page` | entero | De 1 a 100; valor predeterminado 15. |
@@ -263,6 +264,19 @@ Content-Type: application/json
 ```
 
 No se puede enviar `imagen` y `remove_image: true` en la misma solicitud.
+
+### Catálogos para formularios
+
+Las cuentas autenticadas pueden consultar catálogos activos de solo lectura:
+
+| Método | Ruta | Respuesta exitosa |
+| --- | --- | --- |
+| `GET` | `/catalogos/categorias?search=música&per_page=100` | `200` |
+| `GET` | `/catalogos/colonias?search=roma&per_page=30` | `200` |
+
+Los resultados usan la estructura paginada habitual. Las rutas no permiten
+crear, actualizar ni eliminar registros; esas operaciones permanecen sujetas
+a los permisos específicos de cada perfil.
 
 ## Respuestas paginadas
 

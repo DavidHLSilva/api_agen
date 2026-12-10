@@ -22,6 +22,15 @@ class EventoController extends Controller
         $eventos = Evento::query()
             ->with(['colonia', 'categorias' => fn ($query) => $query->where('activo', true)])
             ->where('activo', true)
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $search = '%'.$request->string('search')->trim().'%';
+                $query->where(function ($query) use ($search) {
+                    $query->where('titulo', 'like', $search)
+                        ->orWhere('subtitulo', 'like', $search)
+                        ->orWhere('descripcion', 'like', $search)
+                        ->orWhere('recinto', 'like', $search);
+                });
+            })
             ->when($request->filled('categoria'), fn ($query) => $query
                 ->whereHas('categorias', fn ($categorias) => $categorias
                     ->whereKey($request->integer('categoria'))
