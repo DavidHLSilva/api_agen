@@ -9,9 +9,13 @@ construida con PHP 8.3+, Laravel 13, Eloquent y autenticación JWT.
 - Roles `admin` y `user` con autorización por endpoint.
 - CRUD de usuarios y categorías para administradores.
 - CRUD de eventos para usuarios.
+- Catálogos de categorías y colonias activos, de solo lectura para cualquier
+  cuenta autenticada.
 - Relación muchos a muchos entre eventos y categorías.
 - Auditoría de creación/edición, borrado lógico y paginación.
 - Carga opcional de imágenes con validación y conversión a WebP.
+- Restricciones de unicidad para correo de usuario, nombre de categoría y
+  título de evento.
 
 Las reglas detalladas de arquitectura y negocio están descritas en
 [AGENTS.md](./AGENTS.md).
@@ -151,8 +155,14 @@ Postman desde `postman/API_Agenda_Cultural.postman_collection.json`.
 | CRUD | `/api/usuarios` | `admin` | Administrar usuarios |
 | CRUD | `/api/categorias` | `admin` | Administrar categorías |
 | CRUD | `/api/eventos` | `user` | Administrar eventos |
+| `GET` | `/api/catalogos/categorias` | Autenticado | Consultar categorías activas |
+| `GET` | `/api/catalogos/colonias` | Autenticado | Consultar colonias activas |
 
-Los listados usan paginación. Las respuestas de error se entregan en JSON:
+Los listados usan paginación. El listado de eventos admite búsqueda por
+`search` y filtros por `categoria` y `fecha_desde`. Los catálogos también
+aceptan `search`, `page` y `per_page`.
+
+Las respuestas de error se entregan en JSON:
 
 - `401`: token ausente o inválido.
 - `403`: rol sin permiso.
@@ -174,6 +184,20 @@ Content-Type: application/json
 }
 ```
 
+El nombre de la categoría debe ser único. Si ya existe un registro con el
+mismo valor, activo o inactivo, la API responde `422` con «Ya existe una
+categoría con ese nombre.».
+
+## Unicidad de datos
+
+- `users.correo` debe ser único.
+- `cat_categorias.categoria` debe ser único.
+- `eventos.titulo` debe ser único.
+
+Al actualizar una categoría o un evento, la validación ignora el propio
+registro. Si un título de evento está repetido, la API responde `422` con
+«Ya existe un evento con ese título.».
+
 ## Imágenes de eventos
 
 Para crear o actualizar eventos con imagen, use `multipart/form-data` y envíe:
@@ -184,6 +208,22 @@ Para crear o actualizar eventos con imagen, use `multipart/form-data` y envíe:
 
 La imagen se almacena en `storage/app/public/eventos` y se expone mediante
 `public/storage` después de ejecutar `php artisan storage:link`.
+
+## Ubicación y catálogos
+
+Los eventos pueden incluir `latitud` y `longitud`; cuando se envía una, la
+API exige también la otra. La latitud debe estar entre `-90` y `90`, y la
+longitud entre `-180` y `180`.
+
+Los formularios pueden consultar los catálogos autenticados:
+
+```http
+GET /api/catalogos/categorias?search=música&per_page=100
+GET /api/catalogos/colonias?search=roma&per_page=30
+```
+
+Estos endpoints son únicamente de lectura. La creación, edición y eliminación
+de categorías continúa limitada al rol `admin`.
 
 ## Pruebas y formato
 

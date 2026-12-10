@@ -193,7 +193,7 @@ Todos los endpoints de eventos requieren rol `user`.
 ### Listar eventos
 
 ```http
-GET /api/eventos?categoria=1&fecha_desde=2026-12-01&per_page=15&page=1
+GET /api/eventos?search=festival&categoria=1&fecha_desde=2026-12-01&per_page=15&page=1
 ```
 
 Parámetros:
@@ -237,6 +237,8 @@ Reglas:
 - `latitud` debe estar entre `-90` y `90`.
 - `longitud` debe estar entre `-180` y `180`.
 - Latitud y longitud deben enviarse juntas.
+- Al actualizar, `subtitulo`, `fecha_fin`, `latitud` y `longitud` pueden
+  enviarse como `null` para retirar el valor anterior.
 
 ### Crear o actualizar con imagen
 
@@ -276,7 +278,8 @@ Las cuentas autenticadas pueden consultar catálogos activos de solo lectura:
 
 Los resultados usan la estructura paginada habitual. Las rutas no permiten
 crear, actualizar ni eliminar registros; esas operaciones permanecen sujetas
-a los permisos específicos de cada perfil.
+a los permisos específicos de cada perfil. `per_page` admite entre 1 y 100;
+si se omite, categorías devuelve hasta 100 resultados y colonias 30.
 
 ## Respuestas paginadas
 

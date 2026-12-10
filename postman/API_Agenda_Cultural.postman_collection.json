@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "9f6af3af-67f8-44ec-86db-4e3b5ad7f5c0",
     "name": "API Agenda Cultural",
-    "description": "Colección completa de los 19 endpoints de la API Agenda Cultural. Ejecute Login antes de los endpoints protegidos.",
+    "description": "Colección de los 21 endpoints de la API Agenda Cultural. Ejecute Login antes de los endpoints protegidos. El token debe pertenecer al rol indicado.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -462,7 +462,7 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{base_url}}/eventos?categoria={{category_id}}&fecha_desde=2026-12-01&per_page=15&page=1",
+              "raw": "{{base_url}}/eventos?search=festival&categoria={{category_id}}&fecha_desde=2026-12-01&per_page=15&page=1",
               "host": [
                 "{{base_url}}"
               ],
@@ -470,6 +470,10 @@
                 "eventos"
               ],
               "query": [
+                {
+                  "key": "search",
+                  "value": "festival"
+                },
                 {
                   "key": "categoria",
                   "value": "{{category_id}}"
@@ -513,7 +517,7 @@
                 "eventos"
               ]
             },
-            "description": "Para cargar una imagen, cambie el body a form-data y agregue imagen más los demás campos."
+            "description": "El título debe ser único. Para cargar una imagen, cambie el body a form-data y agregue imagen más los demás campos. Latitud y longitud se envían juntas."
           },
           "event": [
             {
@@ -567,7 +571,7 @@
                 "{{event_id}}"
               ]
             },
-            "description": "Los campos son opcionales. En form-data también admite imagen o remove_image."
+            "description": "Los campos son opcionales. El título se valida como único ignorando el evento actual. En form-data admite imagen; para conservar la imagen, no envíe ese campo. remove_image debe enviarse sin imagen."
           }
         },
         {
@@ -585,6 +589,76 @@
               ]
             },
             "description": "Aplica borrado lógico y elimina la imagen asociada."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catálogos (autenticado)",
+      "description": "Endpoints de solo lectura disponibles para cualquier cuenta autenticada. Sirven para poblar formularios.",
+      "item": [
+        {
+          "name": "Listar categorías activas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/catalogos/categorias?search=&per_page=100&page=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "catalogos",
+                "categorias"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "Busca por nombre de categoría."
+                },
+                {
+                  "key": "per_page",
+                  "value": "100"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Devuelve una colección paginada de categorías activas."
+          }
+        },
+        {
+          "name": "Listar colonias activas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/catalogos/colonias?search=roma&per_page=30&page=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "catalogos",
+                "colonias"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "roma",
+                  "description": "Busca por nombre de colonia."
+                },
+                {
+                  "key": "per_page",
+                  "value": "30"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Devuelve una colección paginada de colonias activas."
           }
         }
       ]
