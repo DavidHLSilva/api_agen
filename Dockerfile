@@ -32,12 +32,12 @@ RUN mkdir -p \
         storage/framework/views \
         storage/logs \
         bootstrap/cache \
-    && php artisan storage:link \
-    && chown -R www-data:www-data storage bootstrap/cache public/storage
+    && php artisan storage:link
 
 RUN composer dump-autoload --no-dev --classmap-authoritative \
-    && php artisan package:discover --ansi
+    && php artisan package:discover --ansi \
+    && chown -R www-data:www-data storage bootstrap/cache public/storage
 
 USER www-data
 
-CMD ["sh", "-c", "php artisan optimize && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8080}"]
+CMD ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=${PORT:-8080}"]
