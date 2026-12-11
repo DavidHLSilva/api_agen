@@ -1,10 +1,21 @@
 # Referencia de la API
 
-Base URL local:
+Base URL de producción:
 
 ```text
-{{base_url}} = http://127.0.0.1:8000/api
+{{base_url}} = https://apiagen-production.up.railway.app/api
 ```
+
+Para desarrollo local, puede sustituirse por
+`http://127.0.0.1:8000/api`.
+
+Ejemplo completo de autenticación:
+
+```text
+POST https://apiagen-production.up.railway.app/api/auth/login
+```
+
+Las rutas de este documento se muestran relativas a `{{base_url}}`.
 
 Todas las solicitudes aceptan JSON mediante:
 

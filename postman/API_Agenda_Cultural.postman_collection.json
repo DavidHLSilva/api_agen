@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "9f6af3af-67f8-44ec-86db-4e3b5ad7f5c0",
     "name": "API Agenda Cultural",
-    "description": "Colección de los 21 endpoints de la API Agenda Cultural. Ejecute Login antes de los endpoints protegidos. El token debe pertenecer al rol indicado.",
+    "description": "Colección de los 21 endpoints de la API Agenda Cultural desplegada en https://apiagen-production.up.railway.app/api. Ejecute Login antes de los endpoints protegidos. El token debe pertenecer al rol indicado.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -29,7 +29,7 @@
   "variable": [
     {
       "key": "base_url",
-      "value": "http://127.0.0.1:8000/api",
+      "value": "https://apiagen-production.up.railway.app/api",
       "type": "string"
     },
     {
