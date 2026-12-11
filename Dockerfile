@@ -18,6 +18,7 @@ COPY composer.json composer.lock ./
 RUN composer install \
     --no-dev \
     --no-interaction \
+    --no-scripts \
     --no-progress \
     --prefer-dist \
     --optimize-autoloader
@@ -33,6 +34,9 @@ RUN mkdir -p \
         bootstrap/cache \
     && php artisan storage:link \
     && chown -R www-data:www-data storage bootstrap/cache public/storage
+
+RUN composer dump-autoload --no-dev --classmap-authoritative \
+    && php artisan package:discover --ansi
 
 USER www-data
 
