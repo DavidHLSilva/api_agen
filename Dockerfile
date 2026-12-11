@@ -27,6 +27,7 @@ COPY . .
 
 RUN mkdir -p \
         storage/app/public \
+        storage/app/public/eventos \
         storage/framework/cache \
         storage/framework/sessions \
         storage/framework/views \
@@ -36,8 +37,7 @@ RUN mkdir -p \
 
 RUN composer dump-autoload --no-dev --classmap-authoritative \
     && php artisan package:discover --ansi \
+    && chmod -R 775 storage bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache public/storage
 
-USER www-data
-
-CMD ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=${PORT:-8080}"]
+CMD ["sh", "-c", "mkdir -p storage/app/public/eventos && chmod -R 775 storage && exec php artisan serve --host=0.0.0.0 --port=${PORT:-8080}"]
