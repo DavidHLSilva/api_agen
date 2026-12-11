@@ -17,7 +17,9 @@ class UpdateEventoRequest extends StoreEventoRequest
                 'required',
                 'string',
                 'max:250',
-                Rule::unique('eventos', 'titulo')->ignore($this->route('evento')),
+                Rule::unique('eventos', 'titulo')
+                    ->where('activo', true)
+                    ->ignore($this->route('evento')),
             ],
             'descripcion' => ['sometimes', 'required', 'string'],
             'fecha_inicio' => ['sometimes', 'required', 'date'],

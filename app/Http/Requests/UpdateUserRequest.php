@@ -22,7 +22,9 @@ class UpdateUserRequest extends FormRequest
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('users', 'correo')->ignore($this->route('usuario')),
+                Rule::unique('users', 'correo')
+                    ->where('activo', true)
+                    ->ignore($this->route('usuario')),
             ],
             'contrasenia' => ['sometimes', 'required', 'string', 'min:8'],
             'tipo' => ['sometimes', 'required', Rule::in(['admin', 'user'])],

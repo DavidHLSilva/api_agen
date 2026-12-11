@@ -15,7 +15,12 @@ class StoreCategoriaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'categoria' => ['required', 'string', 'max:250', Rule::unique('cat_categorias', 'categoria')],
+            'categoria' => [
+                'required',
+                'string',
+                'max:250',
+                Rule::unique('cat_categorias', 'categoria')->where('activo', true),
+            ],
         ];
     }
 

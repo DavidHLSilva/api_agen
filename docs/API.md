@@ -123,7 +123,7 @@ Parámetros:
 Reglas:
 
 - `nombre` y `apellido`: obligatorios, máximo 250 caracteres.
-- `correo`: correo válido, único, máximo 255 caracteres. Si ya existe, la API
+- `correo`: correo válido, único entre usuarios activos, máximo 255 caracteres. Si ya existe uno activo, la API
   responde `422` con «Ya existe un usuario con ese correo.».
 - `contrasenia`: obligatoria, mínimo 8 caracteres; se guarda hasheada.
 - `tipo`: `admin` o `user`.
@@ -185,9 +185,9 @@ Actualizar:
 `categoria` es obligatoria al crear, opcional al actualizar y acepta hasta 250
 caracteres.
 
-`categoria` debe ser única: si ya existe una categoría con ese nombre, activa o
-inactiva, la API responde `422` con el mensaje «Ya existe una categoría con ese
-nombre.». Al actualizar se ignora el propio registro.
+`categoria` debe ser única entre registros activos: si ya existe una categoría
+activa con ese nombre, la API responde `422` con el mensaje «Ya existe una
+categoría con ese nombre.». Al actualizar se ignora el propio registro.
 
 ## Eventos
 
@@ -237,7 +237,7 @@ Parámetros:
 
 Reglas:
 
-- `titulo` debe ser único: si ya existe un evento con ese título, la API
+- `titulo` debe ser único entre registros activos: si ya existe un evento activo con ese título, la API
   responde `422` con el mensaje «Ya existe un evento con ese título.». Al
   actualizar se ignora el propio evento.
 - `fecha_fin` debe ser igual o posterior a `fecha_inicio`.

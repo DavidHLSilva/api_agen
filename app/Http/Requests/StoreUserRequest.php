@@ -17,7 +17,12 @@ class StoreUserRequest extends FormRequest
         return [
             'nombre' => ['required', 'string', 'max:250'],
             'apellido' => ['required', 'string', 'max:250'],
-            'correo' => ['required', 'email', 'max:255', Rule::unique('users', 'correo')],
+            'correo' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('users', 'correo')->where('activo', true),
+            ],
             'contrasenia' => ['required', 'string', 'min:8'],
             'tipo' => ['required', Rule::in(['admin', 'user'])],
         ];

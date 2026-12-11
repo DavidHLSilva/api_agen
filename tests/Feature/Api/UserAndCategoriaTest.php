@@ -79,4 +79,32 @@ class UserAndCategoriaTest extends TestCase
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['correo', 'tipo']);
     }
+
+    public function test_inactive_unique_values_can_be_reused(): void
+    {
+        $admin = User::factory()->admin()->create();
+        User::factory()->create([
+            'correo' => 'reactivar@example.com',
+            'activo' => false,
+        ]);
+
+        $this->actingAs($admin, 'api')
+            ->postJson('/api/usuarios', [
+                'nombre' => 'Usuario',
+                'apellido' => 'Nuevo',
+                'correo' => 'reactivar@example.com',
+                'contrasenia' => 'secret123',
+                'tipo' => 'user',
+            ])
+            ->assertCreated();
+
+        $categoria = \App\Models\Categoria::query()->create([
+            'categoria' => 'Reciclable',
+            'activo' => false,
+        ]);
+
+        $this->postJson('/api/categorias', [
+            'categoria' => $categoria->categoria,
+        ])->assertCreated();
+    }
 }

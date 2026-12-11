@@ -19,13 +19,14 @@ construida con PHP 8.3+, Laravel 13, Eloquent y autenticación JWT.
   título de evento.
 
 Las reglas detalladas de arquitectura y negocio están descritas en
-[AGENTS.md](./AGENTS.md).
+[AGENTS.md](./AGENTS.md). El recorrido de autenticación y permisos se resume en
+el [diagrama de flujo de usuarios](./docs/FLUJO_USUARIOS.md).
 
 ## Requisitos
 
 - PHP 8.3 o superior.
 - Composer.
-- Extensiones PHP `gd`, `pdo`, y `pdo_sqlite` o `pdo_mysql`.
+- Extensiones PHP `pdo`, y `pdo_sqlite` o `pdo_mysql`.
 - SQLite para desarrollo rápido o MySQL como motor de despliegue.
 
 ## Instalación local
@@ -185,15 +186,15 @@ Content-Type: application/json
 }
 ```
 
-El nombre de la categoría debe ser único. Si ya existe un registro con el
-mismo valor, activo o inactivo, la API responde `422` con «Ya existe una
-categoría con ese nombre.».
+El nombre de la categoría debe ser único entre registros activos. Si ya existe
+un registro activo con el mismo valor, la API responde `422` con «Ya existe
+una categoría con ese nombre.».
 
 ## Unicidad de datos
 
-- `users.correo` debe ser único.
-- `cat_categorias.categoria` debe ser único.
-- `eventos.titulo` debe ser único.
+- `users.correo` debe ser único entre registros activos.
+- `cat_categorias.categoria` debe ser único entre registros activos.
+- `eventos.titulo` debe ser único entre registros activos.
 
 Al actualizar una categoría o un evento, la validación ignora el propio
 registro. Si un título de evento está repetido, la API responde `422` con

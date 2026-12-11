@@ -15,7 +15,12 @@ class StoreEventoRequest extends FormRequest
     public function rules(): array
     {
         return $this->baseRules([
-            'titulo' => ['required', 'string', 'max:250', Rule::unique('eventos', 'titulo')],
+            'titulo' => [
+                'required',
+                'string',
+                'max:250',
+                Rule::unique('eventos', 'titulo')->where('activo', true),
+            ],
             'descripcion' => ['required', 'string'],
             'fecha_inicio' => ['required', 'date'],
             'recinto' => ['required', 'string', 'max:250'],

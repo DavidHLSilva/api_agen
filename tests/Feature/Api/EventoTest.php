@@ -151,6 +151,33 @@ class EventoTest extends TestCase
         $this->assertFalse(Storage::disk('public')->exists($replacementPath));
     }
 
+    public function test_inactive_event_title_can_be_reused(): void
+    {
+        $user = User::factory()->create();
+        [$colonia, $categoria] = $this->domainFixtures();
+
+        Evento::query()->create([
+            'titulo' => 'Título reutilizable',
+            'descripcion' => 'Evento inactivo.',
+            'fecha_inicio' => '2027-01-10 18:00:00',
+            'recinto' => 'Foro',
+            'id_colonia' => $colonia->id,
+            'costo' => '0.00',
+            'activo' => false,
+            'id_usuario_creador' => $user->id,
+        ]);
+
+        $this->actingAs($user, 'api')->postJson('/api/eventos', [
+            'titulo' => 'Título reutilizable',
+            'descripcion' => 'Evento activo.',
+            'fecha_inicio' => '2027-02-10 18:00:00',
+            'recinto' => 'Foro',
+            'id_colonia' => $colonia->id,
+            'costo' => '0.00',
+            'categorias' => [$categoria->id],
+        ])->assertCreated();
+    }
+
     private function domainFixtures(): array
     {
         $colonia = Colonia::query()->create([
