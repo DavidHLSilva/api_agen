@@ -243,7 +243,7 @@ Reglas:
 ### Crear o actualizar con imagen
 
 Use `multipart/form-data`. Los formatos permitidos son PNG, JPG/JPEG y WebP,
-con un máximo de 5 MB. La API convierte la imagen a WebP.
+con un máximo de 5 MB. La API conserva el formato original.
 
 Para arreglos en Postman, envíe las categorías como:
 

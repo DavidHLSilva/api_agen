@@ -111,7 +111,7 @@ class EventoTest extends TestCase
             ->assertJsonValidationErrors(['fecha_fin']);
     }
 
-    public function test_event_image_is_converted_replaced_and_removed(): void
+    public function test_event_image_is_stored_replaced_and_removed(): void
     {
         Storage::fake('public');
         $user = User::factory()->create();
@@ -131,7 +131,7 @@ class EventoTest extends TestCase
 
         $evento = Evento::query()->findOrFail($created->json('data.id'));
         $originalPath = $evento->img_url;
-        $this->assertStringEndsWith('.webp', $originalPath);
+        $this->assertMatchesRegularExpression('/\.(jpg|jpeg|png|webp)$/', $originalPath);
         $this->assertTrue(Storage::disk('public')->exists($originalPath));
 
         $this->post("/api/eventos/{$evento->id}", [

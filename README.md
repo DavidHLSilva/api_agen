@@ -13,7 +13,8 @@ construida con PHP 8.3+, Laravel 13, Eloquent y autenticación JWT.
   cuenta autenticada.
 - Relación muchos a muchos entre eventos y categorías.
 - Auditoría de creación/edición, borrado lógico y paginación.
-- Carga opcional de imágenes con validación y conversión a WebP.
+- Carga opcional de imágenes con validación. PNG, JPG/JPEG y WebP se conservan
+  en su formato original.
 - Restricciones de unicidad para correo de usuario, nombre de categoría y
   título de evento.
 
